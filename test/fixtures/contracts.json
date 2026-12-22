@@ -1,0 +1,470 @@
+[
+  {
+    "connector": "journal",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "filter": {
+        "status": "entry"
+      },
+      "limit": 20
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "journal",
+    "operation": "list",
+    "caller": "agent",
+    "input": {
+      "filter": {
+        "status": "draft"
+      },
+      "limit": 20
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "journal",
+    "operation": "list",
+    "caller": "widget",
+    "input": {
+      "filter": {
+        "status": "draft"
+      },
+      "limit": 20
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "journal",
+    "operation": "list",
+    "caller": "automation",
+    "input": {
+      "filter": {
+        "status": "draft"
+      },
+      "limit": 20
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "journal",
+    "operation": "list",
+    "caller": "script",
+    "input": {
+      "filter": {
+        "status": "draft"
+      },
+      "limit": 20
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "journal",
+    "operation": "add",
+    "caller": "view",
+    "input": {
+      "revision": 0,
+      "records": [
+        {
+          "id": "0472A95A-1567-481B-B597-45C57082A7FD",
+          "date": "2026-03-08",
+          "time": "08:30",
+          "timeZone": "America/New_York",
+          "title": "First light",
+          "body": "Crocuses.\nTwo finches.",
+          "tags": "spring, birds",
+          "status": "entry"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "journal",
+    "operation": "add",
+    "caller": "view",
+    "input": {
+      "revision": 0,
+      "records": [
+        {
+          "id": "0472A95A-1567-481B-B597-45C57082A7FD",
+          "date": "2026-03-08",
+          "time": "08:30",
+          "timeZone": "America/New_York",
+          "title": "First light",
+          "body": "Crocuses.\nTwo finches.",
+          "tags": "spring, birds",
+          "status": "draft"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "journal",
+    "operation": "add",
+    "caller": "view",
+    "input": {
+      "revision": 0,
+      "records": [
+        {
+          "id": "0472A95A-1567-481B-B597-45C57082A7FD",
+          "date": "2026-02-30",
+          "time": "08:30",
+          "timeZone": "America/New_York",
+          "title": "First light",
+          "body": "Crocuses.\nTwo finches.",
+          "tags": "spring, birds",
+          "status": "entry"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "journal",
+    "operation": "add",
+    "caller": "view",
+    "input": {
+      "revision": 0,
+      "records": [
+        {
+          "id": "0472A95A-1567-481B-B597-45C57082A7FD",
+          "date": "2026-03-08",
+          "time": "08:30",
+          "timeZone": "America/New_York",
+          "title": "First light",
+          "body": "Crocuses.\nTwo finches.",
+          "tags": "spring, birds",
+          "status": "trash"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "journal",
+    "operation": "add",
+    "caller": "view",
+    "input": {
+      "revision": 0,
+      "records": [
+        {
+          "id": "a",
+          "date": "2026-03-08",
+          "time": "08:30",
+          "timeZone": "America/New_York",
+          "title": "First light",
+          "body": "Crocuses.\nTwo finches.",
+          "tags": "spring, birds",
+          "status": "entry"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "journal",
+    "operation": "add",
+    "caller": "view",
+    "input": {
+      "revision": 0,
+      "records": [
+        {
+          "id": "0472A95A-1567-481B-B597-45C57082A7FD",
+          "date": "2026-03-08",
+          "time": "08:30",
+          "timeZone": "",
+          "title": "First light",
+          "body": "Crocuses.\nTwo finches.",
+          "tags": "spring, birds",
+          "status": "entry"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "journal",
+    "operation": "add",
+    "caller": "view",
+    "input": {
+      "revision": 0,
+      "records": [
+        {
+          "id": "0472A95A-1567-481B-B597-45C57082A7FD",
+          "date": "2026-03-08",
+          "time": "08:30",
+          "timeZone": "America/New_York",
+          "title": "",
+          "body": "Crocuses.\nTwo finches.",
+          "tags": "spring, birds",
+          "status": "entry"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "journal",
+    "operation": "add",
+    "caller": "view",
+    "input": {
+      "revision": 0,
+      "records": [
+        {
+          "id": "0472A95A-1567-481B-B597-45C57082A7FD",
+          "date": "2026-03-08",
+          "time": "08:30",
+          "timeZone": "America/New_York",
+          "title": "First light",
+          "body": "",
+          "tags": "spring, birds",
+          "status": "entry"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "journal",
+    "operation": "add",
+    "caller": "view",
+    "input": {
+      "revision": 0,
+      "records": [
+        {
+          "id": "0472A95A-1567-481B-B597-45C57082A7FD",
+          "date": "2026-03-08",
+          "time": "08:30",
+          "timeZone": "America/New_York",
+          "title": "First light",
+          "body": "Crocuses.\nTwo finches.",
+          "tags": "spring, birds",
+          "status": "entry",
+          "version": 1
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "journal",
+    "operation": "add",
+    "caller": "view",
+    "input": {
+      "revision": 0,
+      "records": [
+        {
+          "id": "0472A95A-1567-481B-B597-45C57082A7FD",
+          "date": "2026-03-08",
+          "time": "08:30",
+          "timeZone": "America/New_York",
+          "title": "First light",
+          "body": "Crocuses.\nTwo finches.",
+          "tags": "spring, birds",
+          "status": "entry",
+          "unknown": "bad"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "journal",
+    "operation": "edit",
+    "caller": "view",
+    "input": {
+      "revision": 0,
+      "records": [
+        {
+          "id": "0472A95A-1567-481B-B597-45C57082A7FD",
+          "date": "2026-03-08",
+          "time": "08:30",
+          "timeZone": "America/New_York",
+          "title": "First light",
+          "body": "Crocuses.\nTwo finches.",
+          "tags": "spring, birds",
+          "status": "entry"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "journal",
+    "operation": "edit",
+    "caller": "view",
+    "input": {
+      "records": [
+        {
+          "id": "0472A95A-1567-481B-B597-45C57082A7FD",
+          "date": "2026-03-08",
+          "time": "08:30",
+          "timeZone": "America/New_York",
+          "title": "First light",
+          "body": "Crocuses.\nTwo finches.",
+          "tags": "spring, birds",
+          "status": "entry",
+          "version": 1
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "journal",
+    "operation": "edit",
+    "caller": "view",
+    "input": {
+      "revision": 1,
+      "records": [
+        {
+          "id": "0472A95A-1567-481B-B597-45C57082A7FD",
+          "date": "2026-03-08",
+          "time": "08:30",
+          "timeZone": "America/New_York",
+          "title": "First light",
+          "body": "Crocuses.\nTwo finches.",
+          "tags": "spring, birds",
+          "status": "trash",
+          "version": 1
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "journal",
+    "operation": "edit",
+    "caller": "view",
+    "input": {
+      "revision": 1,
+      "records": [
+        {
+          "id": "0472A95A-1567-481B-B597-45C57082A7FD",
+          "date": "2026-03-08",
+          "time": "08:30",
+          "timeZone": "America/New_York",
+          "title": "First light",
+          "body": "Crocuses.\nTwo finches.",
+          "tags": "spring, birds",
+          "status": "draft",
+          "version": 1
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "journal",
+    "operation": "edit",
+    "caller": "view",
+    "input": {
+      "revision": 1,
+      "records": [
+        {
+          "id": "0472A95A-1567-481B-B597-45C57082A7FD",
+          "date": "2026-03-08",
+          "time": "08:30",
+          "timeZone": "America/New_York",
+          "title": "First light",
+          "body": "Crocuses.\nTwo finches.",
+          "tags": "spring, birds",
+          "status": "entry",
+          "version": 1
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "journal",
+    "operation": "edit",
+    "caller": "agent",
+    "input": {
+      "revision": 1,
+      "records": [
+        {
+          "id": "0472A95A-1567-481B-B597-45C57082A7FD",
+          "date": "2026-03-08",
+          "time": "08:30",
+          "timeZone": "America/New_York",
+          "title": "First light",
+          "body": "Crocuses.\nTwo finches.",
+          "tags": "spring, birds",
+          "status": "entry",
+          "version": 1
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "journal",
+    "operation": "edit",
+    "caller": "widget",
+    "input": {
+      "revision": 1,
+      "records": [
+        {
+          "id": "0472A95A-1567-481B-B597-45C57082A7FD",
+          "date": "2026-03-08",
+          "time": "08:30",
+          "timeZone": "America/New_York",
+          "title": "First light",
+          "body": "Crocuses.\nTwo finches.",
+          "tags": "spring, birds",
+          "status": "entry",
+          "version": 1
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "journal",
+    "operation": "edit",
+    "caller": "automation",
+    "input": {
+      "revision": 1,
+      "records": [
+        {
+          "id": "0472A95A-1567-481B-B597-45C57082A7FD",
+          "date": "2026-03-08",
+          "time": "08:30",
+          "timeZone": "America/New_York",
+          "title": "First light",
+          "body": "Crocuses.\nTwo finches.",
+          "tags": "spring, birds",
+          "status": "entry",
+          "version": 1
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "journal",
+    "operation": "edit",
+    "caller": "script",
+    "input": {
+      "revision": 1,
+      "records": [
+        {
+          "id": "0472A95A-1567-481B-B597-45C57082A7FD",
+          "date": "2026-03-08",
+          "time": "08:30",
+          "timeZone": "America/New_York",
+          "title": "First light",
+          "body": "Crocuses.\nTwo finches.",
+          "tags": "spring, birds",
+          "status": "entry",
+          "version": 1
+        }
+      ]
+    },
+    "expect": "deny"
+  }
+]

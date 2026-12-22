@@ -1,0 +1,391 @@
+{
+  "datasets": [
+    {
+      "id": "journal",
+      "name": "Journal",
+      "version": 2,
+      "collections": [
+        {
+          "id": "entries",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "time": {
+                "type": "string",
+                "minLength": 5,
+                "maxLength": 5
+              },
+              "timeZone": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "body": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 6000
+              },
+              "tags": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 240,
+                "default": ""
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "entry",
+                  "draft",
+                  "trash"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "date",
+              "time",
+              "timeZone",
+              "title",
+              "body",
+              "tags",
+              "status"
+            ],
+            "additionalProperties": false
+          },
+          "unique": [
+            "id"
+          ]
+        }
+      ],
+      "civilTimes": [
+        {
+          "collection": "entries",
+          "date": "date",
+          "time": "time",
+          "timeZone": "timeZone"
+        }
+      ],
+      "migration": {
+        "from": 1,
+        "changes": [
+          {
+            "collection": "entries",
+            "add": [
+              "tags"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "operations": [
+    {
+      "id": "list",
+      "name": "Browse journal",
+      "input": {
+        "type": "object",
+        "properties": {
+          "filter": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "entry",
+                  "draft",
+                  "trash"
+                ]
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              }
+            },
+            "required": [
+              "status"
+            ],
+            "additionalProperties": false
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "date"
+            ]
+          },
+          "descending": {
+            "type": "boolean"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "id",
+                "date",
+                "time",
+                "timeZone",
+                "title",
+                "body",
+                "tags",
+                "status",
+                "version"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 10
+          }
+        },
+        "required": [
+          "filter",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object"
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "storage",
+        "action": "list",
+        "slot": "journal",
+        "collection": "entries"
+      }
+    },
+    {
+      "id": "add",
+      "name": "Save a new entry or draft",
+      "input": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "time": {
+                  "type": "string",
+                  "minLength": 5,
+                  "maxLength": 5
+                },
+                "timeZone": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "body": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 6000
+                },
+                "tags": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 240,
+                  "default": ""
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "entry",
+                    "draft"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "date",
+                "time",
+                "timeZone",
+                "title",
+                "body",
+                "tags",
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "revision",
+          "records"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object"
+      },
+      "effects": [
+        "create"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "storage",
+        "action": "commit",
+        "slot": "journal",
+        "collection": "entries"
+      },
+      "verification": {
+        "changed": "changed",
+        "revision": "revision"
+      }
+    },
+    {
+      "id": "edit",
+      "name": "Edit, move to trash or restore",
+      "input": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "time": {
+                  "type": "string",
+                  "minLength": 5,
+                  "maxLength": 5
+                },
+                "timeZone": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "body": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 6000
+                },
+                "tags": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 240,
+                  "default": ""
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "entry",
+                    "draft",
+                    "trash"
+                  ]
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "id",
+                "date",
+                "time",
+                "timeZone",
+                "title",
+                "body",
+                "tags",
+                "status",
+                "version"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "revision",
+          "records"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object"
+      },
+      "effects": [
+        "update"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "storage",
+        "action": "commit",
+        "slot": "journal",
+        "collection": "entries"
+      },
+      "verification": {
+        "changed": "changed",
+        "revision": "revision"
+      }
+    }
+  ]
+}

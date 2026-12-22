@@ -1,0 +1,72 @@
+{
+  "id": "journal",
+  "name": "Journal",
+  "version": 1,
+  "collections": [
+    {
+      "id": "entries",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "time": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 5
+          },
+          "timeZone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 6000
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "entry",
+              "draft",
+              "trash"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "date",
+          "time",
+          "timeZone",
+          "title",
+          "body",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "unique": [
+        "id"
+      ]
+    }
+  ],
+  "civilTimes": [
+    {
+      "collection": "entries",
+      "date": "date",
+      "time": "time",
+      "timeZone": "timeZone"
+    }
+  ]
+}
