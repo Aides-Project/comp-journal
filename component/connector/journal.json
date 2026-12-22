@@ -873,6 +873,102 @@
           "list"
         ]
       }
+    },
+    {
+      "id": "days",
+      "name": "Count entries by local day",
+      "availability": [
+        "script"
+      ],
+      "effects": [
+        "read"
+      ],
+      "execution": {
+        "adapter": "storage",
+        "action": "summary",
+        "slot": "journal",
+        "collection": "entries",
+        "field": "date"
+      },
+      "input": {
+        "type": "object",
+        "properties": {
+          "filter": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "entry"
+                ]
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              }
+            },
+            "required": [
+              "status"
+            ],
+            "additionalProperties": false
+          },
+          "where": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 2
+          },
+          "groupBy": {
+            "type": "string",
+            "enum": [
+              "date"
+            ]
+          }
+        },
+        "required": [
+          "groupBy",
+          "filter",
+          "where"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "month",
+      "name": "Monthly journal calendar",
+      "availability": [
+        "view"
+      ],
+      "effects": [
+        "read"
+      ],
+      "execution": {
+        "adapter": "javascript",
+        "script": "connector/scripts/month.js",
+        "reads": [
+          "days"
+        ]
+      },
+      "input": {
+        "type": "object",
+        "properties": {
+          "month": {
+            "type": "string",
+            "maxLength": 7
+          }
+        },
+        "required": [
+          "month"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object"
+      }
     }
   ]
 }

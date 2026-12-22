@@ -33,9 +33,9 @@ Use only synthetic data and isolated debug builds for local ZIP installation. Pr
 
 ## Write and review
 
-Bind the Journal view to the same connector. Grant list, search, personal and recover for reading, add for creating and edit for updates. Open New entry, supply date, time, IANA zone, title and body, then save as an entry or draft. Save before leaving to resume a draft later. To bring back a draft or trashed item, show drafts and trash, select the folder, refresh, expand the item and choose Save draft or Save as entry.
+Bind the Journal view to the same connector. Grant list, search, days, month, personal and recover for reading, add for creating and edit for updates. Open New entry, supply date, time, IANA zone, title and body, then save as an entry or draft. Save before leaving to resume a draft later. To bring back a draft or trashed item, show drafts and trash, select the folder, refresh, expand the item and choose Save draft or Save as entry.
 
-Search by title, body, tag or exact YYYY-MM-DD date. Press Return to apply. Results include saved entries only. Expand a row to read or edit. Browse by month with Show monthly calendar. For incomplete results adjust the skip count and refresh. Entries, search and private lists each show up to 20 matches per page, the calendar up to 500. Reset skip to zero for a new search.
+Enable Search or browse older entries. Search by title, body, tag or exact YYYY-MM-DD date. Press Return to apply. Results include saved entries only. Expand a row to read or edit. Show the monthly calendar for a Monday-first grid. Enter YYYY-MM and refresh to change month. Dots mark days with saved entries. Browse by week for individual titles. For incomplete results adjust the skip count and refresh. Entries, search and private lists each show up to 20 matches per page, the weekly view up to 500. Reset skip to zero for a new search.
 
 ## Chat and widget
 

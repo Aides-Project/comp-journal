@@ -9,7 +9,9 @@
     "skip": 0,
     "monthSkip": 0,
     "hidden": false,
-    "calendar": false
+    "calendar": false,
+    "advanced": false,
+    "monthKey": ""
   },
   "dataSources": [
     {
@@ -35,7 +37,7 @@
       }
     },
     {
-      "id": "month",
+      "id": "week",
       "operation": "list",
       "input": {
         "filter": {
@@ -61,6 +63,13 @@
         "query": "$state.term",
         "field": "$state.field",
         "offset": "$state.skip"
+      }
+    },
+    {
+      "id": "month",
+      "operation": "month",
+      "input": {
+        "month": "$state.monthKey"
       }
     }
   ],
@@ -279,7 +288,7 @@
         {
           "type": "input",
           "id": "new-timeZone",
-          "title": "@l10n:timeZone",
+          "title": "@l10n:zoneHelp",
           "required": true
         },
         {
@@ -291,7 +300,7 @@
         {
           "type": "input",
           "id": "new-tags",
-          "title": "@l10n:tags",
+          "title": "@l10n:tagsHelp",
           "required": false
         },
         {
@@ -316,7 +325,51 @@
       ]
     },
     {
-      "type": "row",
+      "type": "toggle",
+      "id": "calendar",
+      "title": "@l10n:calendar"
+    },
+    {
+      "type": "group",
+      "visibleWhen": "calendar",
+      "children": [
+        {
+          "type": "input",
+          "id": "monthKey",
+          "title": "@l10n:month"
+        },
+        {
+          "type": "text",
+          "source": "month",
+          "fields": [
+            "month"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "@l10n:legend"
+        },
+        {
+          "type": "code",
+          "source": "month",
+          "fields": [
+            "grid"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "@l10n:tip"
+        }
+      ]
+    },
+    {
+      "type": "toggle",
+      "id": "advanced",
+      "title": "@l10n:advanced"
+    },
+    {
+      "type": "stack",
+      "visibleWhen": "advanced",
       "children": [
         {
           "type": "picker",
@@ -337,110 +390,110 @@
           "required": true
         },
         {
+          "type": "search",
+          "id": "term",
+          "title": "@l10n:find"
+        },
+        {
           "type": "number",
           "id": "skip",
           "title": "@l10n:offset",
           "integer": true,
           "required": true
-        }
-      ]
-    },
-    {
-      "type": "search",
-      "id": "term",
-      "title": "@l10n:find"
-    },
-    {
-      "type": "table",
-      "title": "@l10n:matches",
-      "source": "matches",
-      "fields": [
-        "date",
-        "title",
-        "tags",
-        "body",
-        "time",
-        "timeZone"
-      ],
-      "columns": {
-        "date": {
-          "label": "@l10n:date",
-          "format": "date"
-        },
-        "title": {
-          "label": "@l10n:title"
-        },
-        "tags": {
-          "label": "@l10n:tags"
-        },
-        "body": {
-          "label": "@l10n:body",
-          "detail": true
-        },
-        "time": {
-          "label": "@l10n:time",
-          "detail": true
-        },
-        "timeZone": {
-          "label": "@l10n:timeZone",
-          "detail": true
-        }
-      },
-      "children": [
-        {
-          "type": "input",
-          "id": "matches-title",
-          "title": "@l10n:title",
-          "required": true,
-          "initialField": "title"
         },
         {
-          "type": "date",
-          "id": "matches-date",
-          "title": "@l10n:date",
-          "required": true,
-          "initialField": "date"
-        },
-        {
-          "type": "time",
-          "id": "matches-time",
-          "title": "@l10n:time",
-          "required": true,
-          "initialField": "time"
-        },
-        {
-          "type": "input",
-          "id": "matches-timeZone",
-          "title": "@l10n:timeZone",
-          "required": true,
-          "initialField": "timeZone"
-        },
-        {
-          "type": "multiline",
-          "id": "matches-body",
-          "title": "@l10n:body",
-          "required": true,
-          "initialField": "body"
-        },
-        {
-          "type": "input",
-          "id": "matches-tags",
-          "title": "@l10n:tags",
-          "required": false,
-          "initialField": "tags"
-        },
-        {
-          "type": "row",
+          "type": "table",
+          "title": "@l10n:matches",
+          "source": "matches",
+          "fields": [
+            "date",
+            "title",
+            "tags",
+            "body",
+            "time",
+            "timeZone"
+          ],
+          "columns": {
+            "date": {
+              "label": "@l10n:date",
+              "format": "date"
+            },
+            "title": {
+              "label": "@l10n:title"
+            },
+            "tags": {
+              "label": "@l10n:tags"
+            },
+            "body": {
+              "label": "@l10n:body",
+              "detail": true
+            },
+            "time": {
+              "label": "@l10n:time",
+              "detail": true
+            },
+            "timeZone": {
+              "label": "@l10n:timeZone",
+              "detail": true
+            }
+          },
           "children": [
             {
-              "type": "button",
-              "title": "@l10n:edit",
-              "action": "matches-edit"
+              "type": "input",
+              "id": "matches-title",
+              "title": "@l10n:title",
+              "required": true,
+              "initialField": "title"
             },
             {
-              "type": "button",
-              "title": "@l10n:discard",
-              "action": "matches-discard"
+              "type": "date",
+              "id": "matches-date",
+              "title": "@l10n:date",
+              "required": true,
+              "initialField": "date"
+            },
+            {
+              "type": "time",
+              "id": "matches-time",
+              "title": "@l10n:time",
+              "required": true,
+              "initialField": "time"
+            },
+            {
+              "type": "input",
+              "id": "matches-timeZone",
+              "title": "@l10n:zoneHelp",
+              "required": true,
+              "initialField": "timeZone"
+            },
+            {
+              "type": "multiline",
+              "id": "matches-body",
+              "title": "@l10n:body",
+              "required": true,
+              "initialField": "body"
+            },
+            {
+              "type": "input",
+              "id": "matches-tags",
+              "title": "@l10n:tagsHelp",
+              "required": false,
+              "initialField": "tags"
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "button",
+                  "title": "@l10n:edit",
+                  "action": "matches-edit"
+                },
+                {
+                  "type": "button",
+                  "title": "@l10n:discard",
+                  "action": "matches-discard"
+                }
+              ]
             }
           ]
         }
@@ -507,7 +560,7 @@
         {
           "type": "input",
           "id": "entries-timeZone",
-          "title": "@l10n:timeZone",
+          "title": "@l10n:zoneHelp",
           "required": true,
           "initialField": "timeZone"
         },
@@ -521,7 +574,7 @@
         {
           "type": "input",
           "id": "entries-tags",
-          "title": "@l10n:tags",
+          "title": "@l10n:tagsHelp",
           "required": false,
           "initialField": "tags"
         },
@@ -546,29 +599,6 @@
         "time",
         "timeZone",
         "title"
-      ]
-    },
-    {
-      "type": "toggle",
-      "id": "calendar",
-      "title": "@l10n:calendar"
-    },
-    {
-      "type": "stack",
-      "visibleWhen": "calendar",
-      "children": [
-        {
-          "type": "number",
-          "id": "monthSkip",
-          "title": "@l10n:monthSkip",
-          "integer": true,
-          "required": true
-        },
-        {
-          "type": "calendar",
-          "source": "month",
-          "accessibility": "@l10n:month"
-        }
       ]
     },
     {
@@ -660,7 +690,7 @@
             {
               "type": "input",
               "id": "private-timeZone",
-              "title": "@l10n:timeZone",
+              "title": "@l10n:zoneHelp",
               "required": true,
               "initialField": "timeZone"
             },
@@ -674,7 +704,7 @@
             {
               "type": "input",
               "id": "private-tags",
-              "title": "@l10n:tags",
+              "title": "@l10n:tagsHelp",
               "required": false,
               "initialField": "tags"
             },
@@ -699,6 +729,29 @@
               ]
             }
           ]
+        }
+      ]
+    },
+    {
+      "type": "toggle",
+      "id": "weekly",
+      "title": "@l10n:week"
+    },
+    {
+      "type": "stack",
+      "visibleWhen": "weekly",
+      "children": [
+        {
+          "type": "number",
+          "id": "monthSkip",
+          "title": "@l10n:monthSkip",
+          "integer": true,
+          "required": true
+        },
+        {
+          "type": "calendar",
+          "source": "week",
+          "accessibility": "@l10n:week"
         }
       ]
     }

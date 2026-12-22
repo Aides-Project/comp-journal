@@ -47,3 +47,19 @@ test('Private folders are opt-in and recover through the versioned edit path',()
   }
   assert.deepEqual(view.actions.filter(a=>a.id.startsWith('private-')).map(a=>a.input.records[0].status),['draft','entry','trash'])
 })
+test('Monthly grid starts on Monday and counts all entries including leap day',()=>{
+  const month=run('month',{month:''},(op,args)=>{
+    assert.equal(op,'days')
+    assert.equal(args.groupBy,'date')
+    assert.equal(args.filter.status,'entry')
+    assert.equal(args.where[0].value,'2024-02-01')
+    assert.equal(args.where[1].value,'2024-02-29')
+    return {groups:[{key:'2024-02-29',count:700}],total:700,revision:5}
+  },{today:'2024-02-02'})
+  assert.equal(month.count,700)
+  assert.equal(month.grid.split('\n').length,5)
+  assert.equal(month.grid.indexOf('1'),10)
+  assert.ok(month.grid.split('\n').every(line=>line.length===21))
+  assert.ok(month.grid.trimEnd().endsWith('29•'))
+  assert.throws(()=>run('month',{month:'2026-13'},assert.fail))
+})

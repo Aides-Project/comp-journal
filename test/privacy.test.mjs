@@ -75,7 +75,7 @@ test('Scope reads, references and writes by caller and data class',()=>{
   assert.deepEqual(agent[1].input.properties.records.items.properties.status.enum,['entry'])
   for(const op of connector.operations) {
     assert.ok(!op.availability.includes('automation'))
-    if(op.execution.adapter==='javascript'&&op.id!=='recover')assert.deepEqual(op.execution.reads,['list'])
+    if(op.execution.adapter==='javascript'&&op.id!=='recover')assert.deepEqual(op.execution.reads,[op.id==='month'?'days':'list'])
   }
   const list=connector.operations.find(o=>o.id==='list').input
   assert.deepEqual(list.properties.filter.properties.status.enum,['entry'])
