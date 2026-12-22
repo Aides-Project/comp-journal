@@ -466,5 +466,98 @@
       ]
     },
     "expect": "deny"
+  },
+  {
+    "connector": "journal",
+    "operation": "search",
+    "caller": "agent",
+    "input": {
+      "query": "birds",
+      "field": "tags",
+      "offset": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "journal",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "query": "birds",
+      "field": "tags",
+      "offset": 0
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "journal",
+    "operation": "search",
+    "caller": "widget",
+    "input": {
+      "query": "birds",
+      "field": "tags",
+      "offset": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "journal",
+    "operation": "personal",
+    "caller": "agent",
+    "input": {
+      "filter": {
+        "status": "draft"
+      },
+      "limit": 20
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "journal",
+    "operation": "personal",
+    "caller": "widget",
+    "input": {
+      "filter": {
+        "status": "draft"
+      },
+      "limit": 20
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "journal",
+    "operation": "personal",
+    "caller": "view",
+    "input": {
+      "filter": {
+        "status": "draft"
+      },
+      "limit": 20
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "journal",
+    "operation": "personal",
+    "caller": "script",
+    "input": {
+      "filter": {
+        "status": "draft"
+      },
+      "limit": 20
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "journal",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "filter": {
+        "status": "trash"
+      },
+      "limit": 20
+    },
+    "expect": "deny"
   }
 ]

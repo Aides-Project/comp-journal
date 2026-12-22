@@ -1,0 +1,64 @@
+{
+  "entries": {
+    "items": [
+      {
+        "id": "0472A95A-1567-481B-B597-45C57082A7FD",
+        "date": "2026-03-08",
+        "time": "08:30",
+        "timeZone": "America/New_York",
+        "title": "First light",
+        "body": "Crocuses.\nTwo finches.",
+        "tags": "spring, birds",
+        "status": "entry",
+        "version": 1
+      },
+      {
+        "id": "A87060AF-FE50-42B1-99E0-536F18F2F877",
+        "date": "2026-03-08",
+        "time": "18:30",
+        "timeZone": "America/New_York",
+        "title": "Dusk",
+        "body": "A quiet walk.",
+        "tags": "walk",
+        "status": "entry",
+        "version": 1
+      }
+    ],
+    "revision": 3,
+    "total": 2,
+    "partial": false
+  },
+  "private": {
+    "items": [],
+    "revision": 3,
+    "total": 0,
+    "partial": false
+  },
+  "matches": {
+    "items": [],
+    "revision": 3,
+    "total": 0,
+    "partial": false
+  },
+  "month": {
+    "items": [
+      {
+        "date": "2026-03-08",
+        "time": "08:30",
+        "timeZone": "America/New_York",
+        "title": "First light",
+        "id": "0472A95A-1567-481B-B597-45C57082A7FD"
+      },
+      {
+        "date": "2026-03-08",
+        "time": "18:30",
+        "timeZone": "America/New_York",
+        "title": "Dusk",
+        "id": "A87060AF-FE50-42B1-99E0-536F18F2F877"
+      }
+    ],
+    "revision": 3,
+    "total": 2,
+    "partial": false
+  }
+}

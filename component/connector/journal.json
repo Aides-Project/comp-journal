@@ -94,7 +94,7 @@
   "operations": [
     {
       "id": "list",
-      "name": "Browse journal",
+      "name": "Browse saved entries",
       "input": {
         "type": "object",
         "properties": {
@@ -104,9 +104,7 @@
               "status": {
                 "type": "string",
                 "enum": [
-                  "entry",
-                  "draft",
-                  "trash"
+                  "entry"
                 ]
               },
               "date": {
@@ -156,6 +154,13 @@
             },
             "minItems": 1,
             "maxItems": 10
+          },
+          "where": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 2
           }
         },
         "required": [
@@ -171,7 +176,8 @@
         "read"
       ],
       "availability": [
-        "view"
+        "view",
+        "script"
       ],
       "execution": {
         "adapter": "storage",
@@ -385,6 +391,170 @@
       "verification": {
         "changed": "changed",
         "revision": "revision"
+      }
+    },
+    {
+      "id": "search",
+      "name": "Find saved entries",
+      "input": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "field": {
+            "type": "string",
+            "enum": [
+              "title",
+              "body",
+              "tags",
+              "date"
+            ]
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "query",
+          "field",
+          "offset"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object"
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "javascript",
+        "script": "connector/scripts/search.js",
+        "reads": [
+          "list"
+        ]
+      }
+    },
+    {
+      "id": "personal",
+      "name": "Recover drafts and trash",
+      "input": {
+        "type": "object",
+        "properties": {
+          "filter": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "draft",
+                  "trash"
+                ]
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              }
+            },
+            "required": [
+              "status"
+            ],
+            "additionalProperties": false
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "date"
+            ]
+          },
+          "descending": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "filter",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object"
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "script"
+      ],
+      "execution": {
+        "adapter": "storage",
+        "action": "list",
+        "slot": "journal",
+        "collection": "entries"
+      }
+    },
+    {
+      "id": "recover",
+      "name": "Open private folder",
+      "input": {
+        "type": "object",
+        "properties": {
+          "folder": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "trash"
+            ]
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "show": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "folder",
+          "offset",
+          "show"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object"
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "javascript",
+        "script": "connector/scripts/recover.js",
+        "reads": [
+          "personal"
+        ]
       }
     }
   ]

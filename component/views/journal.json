@@ -1,0 +1,702 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.journal.name",
+  "state": {
+    "new-tags": "",
+    "folder": "draft",
+    "field": "title",
+    "term": "",
+    "skip": 0,
+    "monthSkip": 0,
+    "hidden": false,
+    "calendar": false
+  },
+  "dataSources": [
+    {
+      "id": "entries",
+      "operation": "list",
+      "input": {
+        "filter": {
+          "status": "entry"
+        },
+        "limit": 20,
+        "offset": "$state.skip",
+        "sort": "date",
+        "descending": true
+      }
+    },
+    {
+      "id": "private",
+      "operation": "recover",
+      "input": {
+        "show": "$state.hidden",
+        "folder": "$state.folder",
+        "offset": "$state.skip"
+      }
+    },
+    {
+      "id": "month",
+      "operation": "list",
+      "input": {
+        "filter": {
+          "status": "entry"
+        },
+        "limit": 500,
+        "fields": [
+          "title",
+          "date",
+          "time",
+          "timeZone",
+          "id"
+        ],
+        "offset": "$state.monthSkip",
+        "sort": "date",
+        "descending": true
+      }
+    },
+    {
+      "id": "matches",
+      "operation": "search",
+      "input": {
+        "query": "$state.term",
+        "field": "$state.field",
+        "offset": "$state.skip"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "new-add",
+      "operation": "add",
+      "name": "@l10n:add",
+      "input": {
+        "revision": "$data.entries.revision",
+        "records": [
+          {
+            "id": "$new.id",
+            "date": "$state.new-date",
+            "title": "$state.new-title",
+            "tags": "$state.new-tags",
+            "body": "$state.new-body",
+            "time": "$state.new-time",
+            "timeZone": "$state.new-timeZone",
+            "status": "entry"
+          }
+        ]
+      }
+    },
+    {
+      "id": "new-keep",
+      "operation": "add",
+      "name": "@l10n:keep",
+      "input": {
+        "revision": "$data.entries.revision",
+        "records": [
+          {
+            "id": "$new.id",
+            "date": "$state.new-date",
+            "title": "$state.new-title",
+            "tags": "$state.new-tags",
+            "body": "$state.new-body",
+            "time": "$state.new-time",
+            "timeZone": "$state.new-timeZone",
+            "status": "draft"
+          }
+        ]
+      }
+    },
+    {
+      "id": "matches-edit",
+      "operation": "edit",
+      "name": "@l10n:edit",
+      "input": {
+        "revision": "$data.matches.revision",
+        "records": [
+          {
+            "id": "$row.id",
+            "version": "$row.version",
+            "date": "$state.matches-date",
+            "title": "$state.matches-title",
+            "tags": "$state.matches-tags",
+            "body": "$state.matches-body",
+            "time": "$state.matches-time",
+            "timeZone": "$state.matches-timeZone",
+            "status": "entry"
+          }
+        ]
+      }
+    },
+    {
+      "id": "matches-discard",
+      "operation": "edit",
+      "name": "@l10n:discard",
+      "input": {
+        "revision": "$data.matches.revision",
+        "records": [
+          {
+            "id": "$row.id",
+            "version": "$row.version",
+            "date": "$state.matches-date",
+            "title": "$state.matches-title",
+            "tags": "$state.matches-tags",
+            "body": "$state.matches-body",
+            "time": "$state.matches-time",
+            "timeZone": "$state.matches-timeZone",
+            "status": "trash"
+          }
+        ]
+      }
+    },
+    {
+      "id": "entries-edit",
+      "operation": "edit",
+      "name": "@l10n:edit",
+      "input": {
+        "revision": "$data.entries.revision",
+        "records": [
+          {
+            "id": "$row.id",
+            "version": "$row.version",
+            "date": "$state.entries-date",
+            "title": "$state.entries-title",
+            "tags": "$state.entries-tags",
+            "body": "$state.entries-body",
+            "time": "$state.entries-time",
+            "timeZone": "$state.entries-timeZone",
+            "status": "entry"
+          }
+        ]
+      }
+    },
+    {
+      "id": "entries-discard",
+      "operation": "edit",
+      "name": "@l10n:discard",
+      "input": {
+        "revision": "$data.entries.revision",
+        "records": [
+          {
+            "id": "$row.id",
+            "version": "$row.version",
+            "date": "$state.entries-date",
+            "title": "$state.entries-title",
+            "tags": "$state.entries-tags",
+            "body": "$state.entries-body",
+            "time": "$state.entries-time",
+            "timeZone": "$state.entries-timeZone",
+            "status": "trash"
+          }
+        ]
+      }
+    },
+    {
+      "id": "private-keep",
+      "operation": "edit",
+      "name": "@l10n:keep",
+      "input": {
+        "revision": "$data.private.revision",
+        "records": [
+          {
+            "id": "$row.id",
+            "version": "$row.version",
+            "date": "$state.private-date",
+            "title": "$state.private-title",
+            "tags": "$state.private-tags",
+            "body": "$state.private-body",
+            "time": "$state.private-time",
+            "timeZone": "$state.private-timeZone",
+            "status": "draft"
+          }
+        ]
+      }
+    },
+    {
+      "id": "private-publish",
+      "operation": "edit",
+      "name": "@l10n:publish",
+      "input": {
+        "revision": "$data.private.revision",
+        "records": [
+          {
+            "id": "$row.id",
+            "version": "$row.version",
+            "date": "$state.private-date",
+            "title": "$state.private-title",
+            "tags": "$state.private-tags",
+            "body": "$state.private-body",
+            "time": "$state.private-time",
+            "timeZone": "$state.private-timeZone",
+            "status": "entry"
+          }
+        ]
+      }
+    },
+    {
+      "id": "private-discard",
+      "operation": "edit",
+      "name": "@l10n:discard",
+      "input": {
+        "revision": "$data.private.revision",
+        "records": [
+          {
+            "id": "$row.id",
+            "version": "$row.version",
+            "date": "$state.private-date",
+            "title": "$state.private-title",
+            "tags": "$state.private-tags",
+            "body": "$state.private-body",
+            "time": "$state.private-time",
+            "timeZone": "$state.private-timeZone",
+            "status": "trash"
+          }
+        ]
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "sheet",
+      "title": "@l10n:new",
+      "children": [
+        {
+          "type": "input",
+          "id": "new-title",
+          "title": "@l10n:title",
+          "required": true
+        },
+        {
+          "type": "date",
+          "id": "new-date",
+          "title": "@l10n:date",
+          "required": true
+        },
+        {
+          "type": "time",
+          "id": "new-time",
+          "title": "@l10n:time",
+          "required": true
+        },
+        {
+          "type": "input",
+          "id": "new-timeZone",
+          "title": "@l10n:timeZone",
+          "required": true
+        },
+        {
+          "type": "multiline",
+          "id": "new-body",
+          "title": "@l10n:body",
+          "required": true
+        },
+        {
+          "type": "input",
+          "id": "new-tags",
+          "title": "@l10n:tags",
+          "required": false
+        },
+        {
+          "type": "text",
+          "text": "@l10n:privacy"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "button",
+              "title": "@l10n:add",
+              "action": "new-add"
+            },
+            {
+              "type": "button",
+              "title": "@l10n:keep",
+              "action": "new-keep"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "picker",
+          "id": "field",
+          "title": "@l10n:by",
+          "options": [
+            "title",
+            "body",
+            "tags",
+            "date"
+          ],
+          "optionLabels": [
+            "@l10n:title",
+            "@l10n:body",
+            "@l10n:tags",
+            "@l10n:date"
+          ],
+          "required": true
+        },
+        {
+          "type": "number",
+          "id": "skip",
+          "title": "@l10n:offset",
+          "integer": true,
+          "required": true
+        }
+      ]
+    },
+    {
+      "type": "search",
+      "id": "term",
+      "title": "@l10n:find"
+    },
+    {
+      "type": "table",
+      "title": "@l10n:matches",
+      "source": "matches",
+      "fields": [
+        "date",
+        "title",
+        "tags",
+        "body",
+        "time",
+        "timeZone"
+      ],
+      "columns": {
+        "date": {
+          "label": "@l10n:date",
+          "format": "date"
+        },
+        "title": {
+          "label": "@l10n:title"
+        },
+        "tags": {
+          "label": "@l10n:tags"
+        },
+        "body": {
+          "label": "@l10n:body",
+          "detail": true
+        },
+        "time": {
+          "label": "@l10n:time",
+          "detail": true
+        },
+        "timeZone": {
+          "label": "@l10n:timeZone",
+          "detail": true
+        }
+      },
+      "children": [
+        {
+          "type": "input",
+          "id": "matches-title",
+          "title": "@l10n:title",
+          "required": true,
+          "initialField": "title"
+        },
+        {
+          "type": "date",
+          "id": "matches-date",
+          "title": "@l10n:date",
+          "required": true,
+          "initialField": "date"
+        },
+        {
+          "type": "time",
+          "id": "matches-time",
+          "title": "@l10n:time",
+          "required": true,
+          "initialField": "time"
+        },
+        {
+          "type": "input",
+          "id": "matches-timeZone",
+          "title": "@l10n:timeZone",
+          "required": true,
+          "initialField": "timeZone"
+        },
+        {
+          "type": "multiline",
+          "id": "matches-body",
+          "title": "@l10n:body",
+          "required": true,
+          "initialField": "body"
+        },
+        {
+          "type": "input",
+          "id": "matches-tags",
+          "title": "@l10n:tags",
+          "required": false,
+          "initialField": "tags"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "button",
+              "title": "@l10n:edit",
+              "action": "matches-edit"
+            },
+            {
+              "type": "button",
+              "title": "@l10n:discard",
+              "action": "matches-discard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "@l10n:entry",
+      "source": "entries",
+      "fields": [
+        "date",
+        "title",
+        "tags",
+        "body",
+        "time",
+        "timeZone"
+      ],
+      "columns": {
+        "date": {
+          "label": "@l10n:date",
+          "format": "date"
+        },
+        "title": {
+          "label": "@l10n:title"
+        },
+        "tags": {
+          "label": "@l10n:tags"
+        },
+        "body": {
+          "label": "@l10n:body",
+          "detail": true
+        },
+        "time": {
+          "label": "@l10n:time",
+          "detail": true
+        },
+        "timeZone": {
+          "label": "@l10n:timeZone",
+          "detail": true
+        }
+      },
+      "children": [
+        {
+          "type": "input",
+          "id": "entries-title",
+          "title": "@l10n:title",
+          "required": true,
+          "initialField": "title"
+        },
+        {
+          "type": "date",
+          "id": "entries-date",
+          "title": "@l10n:date",
+          "required": true,
+          "initialField": "date"
+        },
+        {
+          "type": "time",
+          "id": "entries-time",
+          "title": "@l10n:time",
+          "required": true,
+          "initialField": "time"
+        },
+        {
+          "type": "input",
+          "id": "entries-timeZone",
+          "title": "@l10n:timeZone",
+          "required": true,
+          "initialField": "timeZone"
+        },
+        {
+          "type": "multiline",
+          "id": "entries-body",
+          "title": "@l10n:body",
+          "required": true,
+          "initialField": "body"
+        },
+        {
+          "type": "input",
+          "id": "entries-tags",
+          "title": "@l10n:tags",
+          "required": false,
+          "initialField": "tags"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "button",
+              "title": "@l10n:edit",
+              "action": "entries-edit"
+            },
+            {
+              "type": "button",
+              "title": "@l10n:discard",
+              "action": "entries-discard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "toggle",
+      "id": "calendar",
+      "title": "@l10n:calendar"
+    },
+    {
+      "type": "stack",
+      "visibleWhen": "calendar",
+      "children": [
+        {
+          "type": "number",
+          "id": "monthSkip",
+          "title": "@l10n:monthSkip",
+          "integer": true,
+          "required": true
+        },
+        {
+          "type": "calendar",
+          "source": "month",
+          "accessibility": "@l10n:month"
+        }
+      ]
+    },
+    {
+      "type": "toggle",
+      "id": "hidden",
+      "title": "@l10n:private"
+    },
+    {
+      "type": "group",
+      "visibleWhen": "hidden",
+      "children": [
+        {
+          "type": "picker",
+          "id": "folder",
+          "title": "@l10n:reload",
+          "options": [
+            "draft",
+            "trash"
+          ],
+          "optionLabels": [
+            "@l10n:draft",
+            "@l10n:trash"
+          ],
+          "required": true
+        },
+        {
+          "type": "table",
+          "title": "@l10n:private",
+          "source": "private",
+          "fields": [
+            "status",
+            "date",
+            "title",
+            "tags",
+            "body",
+            "time",
+            "timeZone"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:status"
+            },
+            "date": {
+              "label": "@l10n:date",
+              "format": "date"
+            },
+            "title": {
+              "label": "@l10n:title"
+            },
+            "tags": {
+              "label": "@l10n:tags",
+              "detail": true
+            },
+            "body": {
+              "label": "@l10n:body",
+              "detail": true
+            },
+            "time": {
+              "label": "@l10n:time",
+              "detail": true
+            },
+            "timeZone": {
+              "label": "@l10n:timeZone",
+              "detail": true
+            }
+          },
+          "children": [
+            {
+              "type": "input",
+              "id": "private-title",
+              "title": "@l10n:title",
+              "required": true,
+              "initialField": "title"
+            },
+            {
+              "type": "date",
+              "id": "private-date",
+              "title": "@l10n:date",
+              "required": true,
+              "initialField": "date"
+            },
+            {
+              "type": "time",
+              "id": "private-time",
+              "title": "@l10n:time",
+              "required": true,
+              "initialField": "time"
+            },
+            {
+              "type": "input",
+              "id": "private-timeZone",
+              "title": "@l10n:timeZone",
+              "required": true,
+              "initialField": "timeZone"
+            },
+            {
+              "type": "multiline",
+              "id": "private-body",
+              "title": "@l10n:body",
+              "required": true,
+              "initialField": "body"
+            },
+            {
+              "type": "input",
+              "id": "private-tags",
+              "title": "@l10n:tags",
+              "required": false,
+              "initialField": "tags"
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "button",
+                  "title": "@l10n:keep",
+                  "action": "private-keep"
+                },
+                {
+                  "type": "button",
+                  "title": "@l10n:publish",
+                  "action": "private-publish"
+                },
+                {
+                  "type": "button",
+                  "title": "@l10n:discard",
+                  "action": "private-discard"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error"
+}

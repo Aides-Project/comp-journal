@@ -12,5 +12,15 @@
       "name": "Journal",
       "entry": "connector/journal.json"
     }
+  ],
+  "views": [
+    {
+      "id": "journal",
+      "name": "Journal",
+      "entry": "views/journal.json",
+      "requires": [
+        "connector:journal"
+      ]
+    }
   ]
 }

@@ -1,0 +1,1 @@
+{"connector":"journal","kind":"view","page":"journal","operation":"list","input":{"filter":{"status":"entry"},"limit":20}}
