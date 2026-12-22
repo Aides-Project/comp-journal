@@ -161,6 +161,20 @@
               "type": "object"
             },
             "maxItems": 2
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "minItems": 1,
+            "maxItems": 1
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
           }
         },
         "required": [
@@ -554,6 +568,309 @@
         "script": "connector/scripts/recover.js",
         "reads": [
           "personal"
+        ]
+      }
+    },
+    {
+      "id": "prepare",
+      "name": "Record a journal entry",
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "daysFromToday": {
+            "type": "integer",
+            "minimum": -3650,
+            "maximum": 0
+          },
+          "time": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 5
+          },
+          "timeZone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 6000
+          },
+          "tags": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 240,
+            "default": ""
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "body"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object"
+      },
+      "availability": [
+        "agent"
+      ],
+      "effects": [
+        "read"
+      ],
+      "execution": {
+        "adapter": "javascript",
+        "script": "connector/scripts/prepare.js",
+        "reads": [
+          "list"
+        ],
+        "proposes": "append"
+      },
+      "description": "Propose a new journal entry for approval. Use a fresh UUID and either date or daysFromToday (-1 for yesterday, 0 for today). Omit time for the local clock.",
+      "examples": [
+        "Write in my journal",
+        "补写昨日日记",
+        "写日记"
+      ]
+    },
+    {
+      "id": "append",
+      "name": "Approve new journal entry",
+      "input": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "time": {
+                  "type": "string",
+                  "minLength": 5,
+                  "maxLength": 5
+                },
+                "timeZone": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "body": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 6000
+                },
+                "tags": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 240,
+                  "default": ""
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "entry"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "date",
+                "time",
+                "timeZone",
+                "title",
+                "body",
+                "tags",
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "revision",
+          "records"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object"
+      },
+      "effects": [
+        "create"
+      ],
+      "availability": [
+        "agent"
+      ],
+      "execution": {
+        "adapter": "storage",
+        "action": "commit",
+        "slot": "journal",
+        "collection": "entries"
+      },
+      "verification": {
+        "changed": "changed",
+        "revision": "revision"
+      },
+      "description": "Create one saved entry from the reviewed prepare proposal. Do not call separately."
+    },
+    {
+      "id": "review",
+      "name": "Review one selected journal day",
+      "input": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "field": {
+            "type": "string",
+            "enum": [
+              "title",
+              "tags",
+              "body"
+            ]
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "includeText": {
+            "type": "boolean"
+          },
+          "character": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "date"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object"
+      },
+      "availability": [
+        "agent"
+      ],
+      "effects": [
+        "read"
+      ],
+      "execution": {
+        "adapter": "javascript",
+        "script": "connector/scripts/review.js",
+        "reads": [
+          "list"
+        ]
+      },
+      "description": "Read one saved entry for an explicit local date. Default metadata only. Optional field and query narrow matches. Request text explicitly. Continue with revision and nextOffset or nextCharacter. Cite date, time, zone and title.",
+      "examples": [
+        "Review my journal for March 8",
+        "回顾指定日期的日记",
+        "搜索日记"
+      ]
+    },
+    {
+      "id": "today",
+      "name": "Count today’s entries",
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object"
+      },
+      "availability": [
+        "widget"
+      ],
+      "effects": [
+        "read"
+      ],
+      "execution": {
+        "adapter": "javascript",
+        "script": "connector/scripts/today.js",
+        "reads": [
+          "list"
+        ]
+      }
+    },
+    {
+      "id": "titles",
+      "name": "Show up to five titles today",
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object"
+      },
+      "availability": [
+        "widget"
+      ],
+      "effects": [
+        "read"
+      ],
+      "execution": {
+        "adapter": "javascript",
+        "script": "connector/scripts/titles.js",
+        "reads": [
+          "list"
         ]
       }
     }

@@ -22,5 +22,25 @@
         "connector:journal"
       ]
     }
+  ],
+  "skills": [
+    {
+      "id": "journal",
+      "name": "Write or review a journal",
+      "entry": "skills/journal/SKILL.md",
+      "requires": [
+        "connector:journal"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "today",
+      "name": "Journal today",
+      "entry": "widgets/today.json",
+      "requires": [
+        "connector:journal"
+      ]
+    }
   ]
 }

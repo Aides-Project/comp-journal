@@ -60,5 +60,9 @@
     "revision": 3,
     "total": 2,
     "partial": false
+  },
+  "today": {
+    "date": "2026-03-08",
+    "count": 2
   }
 }

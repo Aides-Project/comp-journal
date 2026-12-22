@@ -36,3 +36,20 @@ Use only synthetic data and isolated debug builds for local ZIP installation. Pr
 Bind the Journal view to the same connector. Grant list, search, personal and recover for reading, add for creating and edit for updates. Open New entry, supply date, time, IANA zone, title and body, then save as an entry or draft. Save before leaving to resume a draft later. To bring back a draft or trashed item, show drafts and trash, select the folder, refresh, expand the item and choose Save draft or Save as entry.
 
 Search by title, body, tag or exact YYYY-MM-DD date. Press Return to apply. Results include saved entries only. Expand a row to read or edit. Browse by month with Show monthly calendar. For incomplete results adjust the skip count and refresh. Entries, search and private lists each show up to 20 matches per page, the calendar up to 500. Reset skip to zero for a new search.
+
+## Chat and widget
+
+Enable the Journal Skill and grant list, prepare and append to propose a new entry in Chat. Ask “Record yesterday’s walk in my journal.” Review the exact text, local time and destination before approving. For example, preserve attribution when saving a chosen passage from another source. Each request creates at most one new entry. The Agent cannot edit or trash a record.
+
+Grant review for date-specific lookups. Ask “Review my journal for March 8, 2026.” The lookup defaults to metadata and only reads saved entries for the selected day. Longer text and additional entries use revision-pinned pages. If a review is incomplete, narrow the request or continue in the native view. Expanded saved rows can offer a reference to Chat including the date, time, zone and title only. Use a local model for private text. An approved cloud lookup may send selected journal data to the chosen model. Revocation stops future access and cannot retract a message already shared.
+
+Bind Journal today to the same connector. Automatic refresh reads the local day and saved entry count only. Grant list and today for the counter. Grant titles and choose Show up to five titles to request a title summary. The widget never requests bodies or tags. Dates use the binding time zone when configured, otherwise the current caller’s zone. No background generation or long-term memory writes.
+
+For an isolated install, set AIDES_DEBUG_SERVER to an absolute debug executable with its adjacent component runner. From a clean package run
+
+~~~sh
+node "$(dirname "$AIDES_COMPONENT_CLI")/isolated.mts" dist/*.zip test/fixtures/host.json
+node "$(dirname "$AIDES_COMPONENT_CLI")/isolated.mts" dist/*.zip test/fixtures/widget.json
+~~~
+
+English is the default and fallback. Preview both surfaces with test/preview.json in English and Simplified Chinese. The runtime requires no external accounts.

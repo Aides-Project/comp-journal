@@ -1,0 +1,74 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:widget.today.name",
+  "target": "journal",
+  "size": "medium",
+  "refresh": 600,
+  "dataSources": [
+    {
+      "id": "today",
+      "operation": "today",
+      "input": {}
+    }
+  ],
+  "actions": [
+    {
+      "id": "titles",
+      "name": "@l10n:titles",
+      "operation": "titles",
+      "input": {}
+    }
+  ],
+  "layout": [
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "stat",
+          "title": "@l10n:date",
+          "source": "today",
+          "fields": [
+            "date"
+          ],
+          "columns": {
+            "date": {
+              "label": "@l10n:date",
+              "format": "date"
+            }
+          }
+        },
+        {
+          "type": "stat",
+          "title": "@l10n:count",
+          "source": "today",
+          "fields": [
+            "count"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "title": "@l10n:titles",
+      "action": "titles"
+    },
+    {
+      "type": "result",
+      "action": "titles",
+      "fields": [
+        "time",
+        "title"
+      ],
+      "columns": {
+        "time": {
+          "label": "@l10n:time"
+        },
+        "title": {
+          "label": "@l10n:title"
+        }
+      }
+    }
+  ],
+  "emptyState": "@l10n:todayEmpty",
+  "errorState": "@l10n:error"
+}

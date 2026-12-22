@@ -30,5 +30,10 @@
   "reload": "Choose a folder and refresh",
   "view.journal.name": "Journal",
   "empty": "No entries yet. Start with New entry.",
-  "error": "Check access to this journal, reconnect and refresh."
+  "error": "Check access to this journal, reconnect and refresh.",
+  "skill.journal.name": "Write or review a journal",
+  "titles": "Show up to five titles",
+  "widget.today.name": "Journal today",
+  "count": "Entries today",
+  "todayEmpty": "No entries for today."
 }

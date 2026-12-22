@@ -540,6 +540,12 @@
             }
           ]
         }
+      ],
+      "reference": [
+        "date",
+        "time",
+        "timeZone",
+        "title"
       ]
     },
     {

@@ -30,5 +30,10 @@
   "reload": "选择位置后刷新",
   "view.journal.name": "日记",
   "empty": "暂无日记，请选择“新建日记”。",
-  "error": "请检查日记权限，重新连接并刷新。"
+  "error": "请检查日记权限，重新连接并刷新。",
+  "skill.journal.name": "写日记或回顾日记",
+  "titles": "显示最多五个标题",
+  "widget.today.name": "今日日记",
+  "count": "今日篇数",
+  "todayEmpty": "今天还没有日记。"
 }

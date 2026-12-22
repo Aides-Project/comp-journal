@@ -1,0 +1,7 @@
+{
+  "connector": "journal",
+  "kind": "widget",
+  "page": "today",
+  "operation": "today",
+  "input": {}
+}
