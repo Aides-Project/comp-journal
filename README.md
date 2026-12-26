@@ -109,10 +109,7 @@ retrying.
 
 ## Development
 
-Use Node 24.12+ and a clean checkout. The check and release workflows share a
-tools pin. For Journal 1.1, use a checkout that supports chatSummary version 1
-and set AIDES_COMPONENT_CLI to its cli/index.mts. To reproduce the pinned
-checks once that version is available, run
+Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml) with `chatSummary` v1 support. Set `AIDES_COMPONENT_CLI` to the absolute path of `cli/index.mts` in that checkout. Run these commands from the repository root.
 
 ~~~sh
 git clone https://github.com/Aides-Project/components.git .aides-tools
