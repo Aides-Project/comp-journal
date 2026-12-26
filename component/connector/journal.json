@@ -800,7 +800,43 @@
         "additionalProperties": false
       },
       "output": {
-        "type": "object"
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 1
+          },
+          "nextOffset": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "nextCharacter": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "date",
+          "total",
+          "revision",
+          "items"
+        ],
+        "additionalProperties": false
       },
       "availability": [
         "agent"

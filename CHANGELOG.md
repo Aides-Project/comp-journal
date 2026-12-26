@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.0
+
+### Added
+
+- Show a read-only Journal card with the selected local date and matching saved entry count. Keep entry text, titles, tags, drafts and trash out of the card.
+
+### Changed
+
+- Stop a review if a returned entry falls outside the selected day, folder, ID or pinned revision.
+
+### Upgrade
+
+- Requires Aides 0.8.3 or later. Existing datasets and grants stay unchanged.
+
 ## 1.0.0
 
 ### Added

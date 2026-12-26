@@ -837,5 +837,119 @@
       "month": "2026-03"
     },
     "expect": "deny"
+  },
+  {
+    "connector": "journal",
+    "operation": "review",
+    "caller": "agent",
+    "input": {
+      "date": "2026-03-08"
+    },
+    "output": {
+      "date": "2026-03-08",
+      "total": 0,
+      "revision": 3,
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "journal",
+    "operation": "review",
+    "caller": "agent",
+    "input": {
+      "date": "2026-03-08"
+    },
+    "output": {
+      "date": "2026-03-08",
+      "total": 1,
+      "revision": 3,
+      "items": [
+        {
+          "title": "First light",
+          "date": "2026-03-08"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "journal",
+    "operation": "review",
+    "caller": "agent",
+    "input": {
+      "date": "2026-03-08"
+    },
+    "output": {
+      "date": "2026-03-08",
+      "total": -1,
+      "revision": 3,
+      "items": []
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "journal",
+    "operation": "review",
+    "caller": "agent",
+    "input": {
+      "date": "2026-03-08"
+    },
+    "output": {
+      "date": "2026-03-08",
+      "total": "0",
+      "revision": 3,
+      "items": []
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "journal",
+    "operation": "review",
+    "caller": "agent",
+    "input": {
+      "date": "2026-03-08"
+    },
+    "output": {
+      "date": "2026-02-30",
+      "total": 0,
+      "revision": 3,
+      "items": []
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "journal",
+    "operation": "review",
+    "caller": "agent",
+    "input": {
+      "date": "2026-03-08"
+    },
+    "output": {
+      "date": "2026-03-08",
+      "total": 0,
+      "revision": 3,
+      "items": [],
+      "body": "Not a summary field"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "journal",
+    "operation": "review",
+    "caller": "agent",
+    "input": {
+      "date": "2026-03-08"
+    },
+    "output": {
+      "date": "2026-03-08",
+      "total": 0,
+      "revision": 3,
+      "items": [
+        {},
+        {}
+      ]
+    },
+    "expect": "deny"
   }
 ]

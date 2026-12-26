@@ -7,7 +7,7 @@ function main(input, sdk) {
   if ((offset || start) && input.revision === undefined) throw new Error('Pin the observed revision')
   if (start && !input.includeText) throw new Error('Select an entry for reading')
   if (input.includeText) fields.push('body')
-  const args = {filter,fields,offset,limit:1}
+  const args = {filter,fields:fields.concat('status'),offset,limit:1}
   if (input.revision !== undefined) args.revision = input.revision
   if (input.id) args.ids = [input.id]
   if (input.query) {
@@ -16,9 +16,13 @@ function main(input, sdk) {
     args.where = [{field,op:'contains',value:input.query.trim()}]
   }
   const page = sdk.storage.query('list',args)
+  if (input.revision !== undefined && input.revision !== page.revision) throw new Error('Review revision changed')
   const result = {date:input.date,revision:page.revision,total:page.total,items:[]}
   if (offset + 1 < page.total) result.nextOffset = offset + 1
   for (const row of page.items) {
+    if (row.status !== 'entry' || row.date !== input.date || (input.id && row.id !== input.id)) {
+      throw new Error('Unexpected journal entry')
+    }
     const item = {}
     for (const key of fields) item[key] = row[key]
     if (input.includeText) {

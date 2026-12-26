@@ -1,6 +1,18 @@
 {
   "presentationVersion": 4,
   "title": "@l10n:view.journal.name",
+  "chat": [
+    {
+      "mode": "summary",
+      "connector": "journal",
+      "operation": "review",
+      "layout": "text",
+      "fields": [
+        "date",
+        "total"
+      ]
+    }
+  ],
   "state": {
     "new-tags": "",
     "folder": "draft",

@@ -58,13 +58,18 @@ source. Each proposal creates one saved entry. Chat cannot edit or trash it.
 Try “Review my journal for March 8, 2026.” A lookup starts with metadata for
 that day. Ask for a summary or quotation to read the text. Chat uses the
 same dataset revision for subsequent pages of results or longer entries.
+The read-only Chat card shows the selected local date and the number of
+matching saved entries, including zero when nothing matches. A filtered
+lookup counts only its matches. The card excludes titles, tags and text,
+even when you ask for a quotation in the reply. Opening Journal requires
+access to its view on the same connector.
 If a review is incomplete, narrow the request or continue in Journal.
 An expanded row in the saved list can also share a reference with Chat
 containing just the date, time, zone and title.
 
 ## Requirements
 
-Use Aides 0.8.0 or later. Journal needs no external account or service.
+Journal 1.1 requires Aides 0.8.3 or later. Journal needs no external account or service.
 Chat features require a configured model. English is the default and
 fallback language. Simplified Chinese is also available.
 
@@ -104,7 +109,10 @@ retrying.
 
 ## Development
 
-Use Node 24.12+ and a clean checkout. The GitHub workflows use the same reviewed tools commit. Set AIDES_COMPONENT_CLI to an existing equivalent checkout or run
+Use Node 24.12+ and a clean checkout. The check and release workflows share a
+tools pin. For Journal 1.1, use a checkout that supports chatSummary version 1
+and set AIDES_COMPONENT_CLI to its cli/index.mts. To reproduce the pinned
+checks once that version is available, run
 
 ~~~sh
 git clone https://github.com/Aides-Project/components.git .aides-tools
